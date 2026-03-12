@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Using jQuery Selectors and Events</h1>
+
+    <button id="btnChangeText">Change Text</button>
+
+    <p id="infoParagraph">Below this paragraph, there is a picture of a cat.</p>
+
+    <img id="sampleImage" src="media/Cat.jpg" alt="Sample image" width="150">
+
+<script>
+$(document).ready(function() {
+
+    $("#btnChangeText").click(function() {
+    $("#infoParagraph").text("There is still a cat below this paragraph, but the text has changed!");
+    $("#infoParagraph").show();
+});
+
+    $("#infoParagraph").dblclick(function() {
+        $(this).hide();
+    });
+
+    $("#sampleImage").hover(
+        function() {
+            $(this).css("border", "4px solid blue");
+        },
+        function() {
+            $(this).css("border", "none");
+        }
+    );
+
+});
+</script>
+
+<dl>
+
+    <dt><code>$("#btnChangeText")</code></dt>
+    <dd>
+        This selector targets the button with the ID <code>btnChangeText</code>.  
+        It is used with a <strong>click</strong> event so that when the button is clicked, the paragraph text changes.
+        It will also display the new paragraph if the user hides it first.
+    </dd>
+
+    <dt><code>$("#infoParagraph")</code></dt>
+    <dd>
+        This selector targets the paragraph with the ID <code>infoParagraph</code>.  
+        It is used with a <strong>double‑click</strong> event to hide the paragraph when the user double‑clicks it.
+    </dd>
+
+    <dt><code>$("#sampleImage")</code></dt>
+    <dd>
+        This selector targets the image with the ID <code>sampleImage</code>.  
+        It is used with a <strong>hover</strong> event to add a blue border when the mouse enters and remove it when the mouse leaves.
+    </dd>
+
+</dl>
+
+</body>
+</html>
